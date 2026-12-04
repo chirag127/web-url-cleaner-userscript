@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         Strip URL tracking params
-// @namespace    https://github.com/chirag127/web-url-cleaner-userscript
+// @namespace    https://github.com/chirag127/userscripts
 // @version      0.1.0
 // @description  Strip utm_*, fbclid, gclid, mc_eid, msclkid etc. from the address bar on load and from URLs copied to clipboard. No more tracking-tagged links pasted into chats.
 // @author       chirag127
@@ -12,8 +12,8 @@
 // @license      MIT
 // @homepageURL  https://github.com/chirag127/web-url-cleaner-userscript
 // @supportURL   https://github.com/chirag127/web-url-cleaner-userscript/issues
-// @updateURL    https://raw.githubusercontent.com/chirag127/web-url-cleaner-userscript/main/web-url-cleaner-userscript.user.js
-// @downloadURL  https://raw.githubusercontent.com/chirag127/web-url-cleaner-userscript/main/web-url-cleaner-userscript.user.js
+// @updateURL    https://raw.githubusercontent.com/chirag127/web-url-cleaner-userscript/main/url-cleaner.user.js
+// @downloadURL  https://raw.githubusercontent.com/chirag127/web-url-cleaner-userscript/main/url-cleaner.user.js
 // ==/UserScript==
 
 (() => {

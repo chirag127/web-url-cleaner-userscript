@@ -1,49 +1,41 @@
-# URL Cleaner
+> Maintained in [chirag127/web-url-cleaner-userscript](https://github.com/chirag127/web-url-cleaner-userscript). [Install](https://raw.githubusercontent.com/chirag127/web-url-cleaner-userscript/main/url-cleaner.user.js) · [Catalog](https://chirag127.github.io/userscripts/)
 
-> Strips tracking parameters such as utm_*, fbclid, gclid and igshid from the address bar and from URLs you copy, so the links you paste do not carry an audience profile with them.
+# url-cleaner
 
-[![version](https://img.shields.io/badge/version-0.1.0-blue)](./web-url-cleaner-userscript.user.js)
-[![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
+[⭐ Star this Repo ⭐](https://github.com/chirag127/userscripts)
 
-**[Install in ScriptCat](https://raw.githubusercontent.com/chirag127/web-url-cleaner-userscript/main/web-url-cleaner-userscript.user.js)** · [Landing page](https://gh.oriz.in/web-url-cleaner-userscript/) · [Source](./web-url-cleaner-userscript.user.js) · [Issues](https://github.com/chirag127/web-url-cleaner-userscript/issues)
+Strips tracking params (`utm_*`, `fbclid`, `gclid`, `mc_eid`, `msclkid`, `igshid`, `si`, …) from URLs on two fronts:
 
-## What it does
-
-Strips tracking parameters such as utm_*, fbclid, gclid and igshid from the address bar and from URLs you copy, so the links you paste do not carry an audience profile with them.
-
-- **Cleans the address bar on load** — Rewrites the current URL with history.replaceState, so the tracking parameters disappear without a reload and without losing the page state.
-- **Cleans copied links** — Hooks copy and cut in the capture phase, so a selected URL is rewritten before the page's own clipboard handler sees it.
-- **Covers the usual offenders** — Drops utm_*, fbclid, gclid, dclid, msclkid, twclid, mc_eid, igshid, li_fat_id, HubSpot and Marketo parameters, and similar campaign tags.
-
-## Options
-
-Open **Settings…** in the ScriptCat menu for this script. Every option lives in that one panel.
-
-| Option | Default | What it changes |
-| --- | --- | --- |
-| `Clean address bar` | On | Rewrite the current tab's URL when tracking parameters are present. |
-| `Clean copied URLs` | On | Rewrite a selected URL on copy or cut before it reaches the clipboard. |
-
+1. **Address bar** — on page load, cleaned via `history.replaceState` (no reload, no navigation).
+2. **Clipboard** — when you copy/cut a URL from any page, the pasted text is the cleaned version.
 
 ## Install
 
-1. Install the current ScriptCat release (MV3) from [scriptcat.org](https://scriptcat.org/) and pin it to the toolbar.
-2. Press **[Install in ScriptCat](https://raw.githubusercontent.com/chirag127/web-url-cleaner-userscript/main/web-url-cleaner-userscript.user.js)** and confirm the install screen.
-3. Open the target site. To change behaviour, use **Settings…** in the ScriptCat menu.
+[Click here to install in Tampermonkey / Violentmonkey / ScriptCat](https://raw.githubusercontent.com/chirag127/web-url-cleaner-userscript/main/url-cleaner.user.js)
 
-The full walkthrough, including Tampermonkey and Violentmonkey, is in the
-[install guide](https://github.com/chirag127/userscript-install-guide).
+Auto-updates on every push via `@updateURL`.
 
-## Updates
+## Params stripped
 
-`@updateURL` and `@downloadURL` point at `https://raw.githubusercontent.com/chirag127/web-url-cleaner-userscript/main/web-url-cleaner-userscript.user.js`. If you fork this repository,
-change both to your fork or the installed copy will keep following upstream.
+`utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`, `fbclid`, `gclid`, `mc_eid`, `mc_cid`, `mkt_tok`, `igshid`, `si`, `ref`, `ref_src`, `rss_source`, `_ga`, `ncid`, `cmpid`, `uid`, `affiliate`, `partner_id`, `vero_id`, `zenid`, `yclid`, `dclid`, `msclkid`, `twclid`, `li_fat_id`, `soc_src`, `soc_trk`, `__hstc`, `__hssc`, `__hsfp`, `hsCtaTracking`.
 
-## Scope
+Path, anchor (`#…`), and every other query param are preserved.
 
-Runs on: `*://*/*`.
-Permissions: `GM_registerMenuCommand`, `GM_getValue`, `GM_setValue`.
+## Settings
+
+Tampermonkey menu (puzzle-piece icon → this script's name):
+
+| Menu entry | Default |
+|---|---|
+| `Clean address bar: ON/OFF` | ON |
+| `Clean copied URLs: ON/OFF` | ON |
+
+## Known limitations
+
+- `ref` and `si` are ambiguous — some sites use them as legit routing (YouTube share `?si=…`, forum `?ref=…`). Strip anyway; if a site breaks, toggle `Clean address bar` OFF for that session.
+- Only http/https URLs on the clipboard are rewritten — plain text like `check out example.com?utm_source=x` is left alone (not a full URL).
+- Runs at `document-start`; SPAs that push tracking params in a later `pushState` won't be re-cleaned. Reload triggers a clean.
 
 ## License
 
-MIT — see [LICENSE](./LICENSE).
+MIT. See [LICENSE](../../LICENSE).
