@@ -13,7 +13,7 @@ Strips tracking params (`utm_*`, `fbclid`, `gclid`, `mc_eid`, `msclkid`, `igshid
 
 [Click here to install in Tampermonkey / Violentmonkey / ScriptCat](https://raw.githubusercontent.com/chirag127/web-url-cleaner-userscript/main/url-cleaner.user.js)
 
-Auto-updates on every push via `@updateURL`.
+Auto-updates via `@updateURL` when `@version` is bumped (a push without a version bump does not reach installed copies).
 
 ## Params stripped
 
@@ -23,16 +23,16 @@ Path, anchor (`#…`), and every other query param are preserved.
 
 ## Settings
 
-Tampermonkey menu (puzzle-piece icon → this script's name):
+The userscript manager's menu (this script's entries). Both switches are saved globally with `GM_setValue`: they apply to every site and persist until toggled back. Clicking an entry reloads the page.
 
 | Menu entry | Default |
 |---|---|
-| `Clean address bar: ON/OFF` | ON |
-| `Clean copied URLs: ON/OFF` | ON |
+| `Clean address bar: ON — click to toggle` (OFF when disabled) | ON |
+| `Clean copied URLs: ON — click to toggle` (OFF when disabled) | ON |
 
 ## Known limitations
 
-- `ref` and `si` are ambiguous — some sites use them as legit routing (YouTube share `?si=…`, forum `?ref=…`). Strip anyway; if a site breaks, toggle `Clean address bar` OFF for that session.
+- `ref` and `si` are ambiguous — some sites use them as legit routing (YouTube share `?si=…`, forum `?ref=…`). They are stripped from both the address bar and copied URLs (so a copied YouTube `?si=` link changes too). If a site breaks, toggle `Clean address bar` and/or `Clean copied URLs` OFF; note the switch is global and persistent, not per-site or per-session.
 - Only http/https URLs on the clipboard are rewritten — plain text like `check out example.com?utm_source=x` is left alone (not a full URL).
 - Runs at `document-start`; SPAs that push tracking params in a later `pushState` won't be re-cleaned. Reload triggers a clean.
 
@@ -48,7 +48,7 @@ No output and exit code 0 means the syntax is valid. Browser behavior needs a ma
 
 ## Landing page
 
-`site/` is a separate Astro site deployed to GitHub Pages by `.github/workflows/pages.yml` on pushes to `main` that touch `site/`.
+`site/` is a separate Astro site deployed to GitHub Pages by `.github/workflows/pages.yml` on pushes to `main` that touch `site/**` or `.github/workflows/pages.yml`, and on manual `workflow_dispatch`.
 
 ```sh
 cd site && npm install && npm run dev    # or: npm run build, npm run preview
@@ -61,7 +61,7 @@ Page content comes from `site/src/data/script.json`.
 | Path | Purpose |
 |---|---|
 | `url-cleaner.user.js` | Canonical userscript (install and update target) |
-| `web-url-cleaner-userscript.user.js` | Legacy copy, kept for older installs |
+| `web-url-cleaner-userscript.user.js` | Byte-identical copy; older installs use it, and the landing page (`site/src/data/script.json` `installUrl`/`sourceUrl`) still points new installs at it |
 | `site/` | Astro landing page |
 | `.github/workflows/pages.yml` | Pages deploy |
 | `okf/` | Knowledge bundle |
