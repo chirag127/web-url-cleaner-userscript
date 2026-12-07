@@ -36,6 +36,36 @@ Tampermonkey menu (puzzle-piece icon → this script's name):
 - Only http/https URLs on the clipboard are rewritten — plain text like `check out example.com?utm_source=x` is left alone (not a full URL).
 - Runs at `document-start`; SPAs that push tracking params in a later `pushState` won't be re-cleaned. Reload triggers a clean.
 
+## Test
+
+No test suite exists. Check syntax with:
+
+```sh
+node --check url-cleaner.user.js
+```
+
+No output and exit code 0 means the syntax is valid. Browser behavior needs a manual test in a userscript manager.
+
+## Landing page
+
+`site/` is a separate Astro site deployed to GitHub Pages by `.github/workflows/pages.yml` on pushes to `main` that touch `site/`.
+
+```sh
+cd site && npm install && npm run dev    # or: npm run build, npm run preview
+```
+
+Page content comes from `site/src/data/script.json`.
+
+## Project layout
+
+| Path | Purpose |
+|---|---|
+| `url-cleaner.user.js` | Canonical userscript (install and update target) |
+| `web-url-cleaner-userscript.user.js` | Legacy copy, kept for older installs |
+| `site/` | Astro landing page |
+| `.github/workflows/pages.yml` | Pages deploy |
+| `okf/` | Knowledge bundle |
+
 ## License
 
-MIT. See [LICENSE](../../LICENSE).
+MIT. See [LICENSE](LICENSE).
