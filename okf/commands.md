@@ -1,32 +1,29 @@
 ---
 type: Reference
-description: Commands for checking the script and running the site.
+description: Commands for checking the script.
 tags: [commands, verification]
-generated: {by: claude-code, at: 2026-12-07}
+generated: {by: claude-code, at: 2026-12-10}
 ---
 
 # Commands
 
-## Syntax check (verified 2026-12-07)
+## Syntax check (verified 2026-12-10)
 
 ```sh
 node --check url-cleaner.user.js
+node --check web-url-cleaner-userscript.user.js
 ```
 
 Healthy output: nothing, exit code 0. This does not test browser behavior.
 
-## Site (not run; needs network for npm install)
+## Legacy copy check
 
 ```sh
-cd site
-npm install
-npm run dev      # astro dev
-npm run build    # astro build, writes site/dist [GUESS: default Astro outDir]
-npm run preview  # astro preview
+cmp url-cleaner.user.js web-url-cleaner-userscript.user.js
 ```
 
-Healthy `npm run dev` output prints a local URL. [GUESS: Astro default port 4321]
+Healthy output: nothing, exit code 0.
 
-## Deploy
+## Metadata check
 
-GitHub Actions `Deploy site` runs on push to `main` touching `site/**` or the workflow file, or manually.
+Run `pnpm run validate` in the `chirag127/userscripts` collection. It checks that `@updateURL` and `@downloadURL` target `url-cleaner.user.js`.

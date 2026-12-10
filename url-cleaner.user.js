@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Strip URL tracking params
 // @namespace    https://github.com/chirag127/userscripts
-// @version      0.1.0
+// @version      0.1.1
 // @description  Strip utm_*, fbclid, gclid, mc_eid, msclkid etc. from the address bar on load and from URLs copied to clipboard. No more tracking-tagged links pasted into chats.
 // @author       chirag127
 // @match        *://*/*

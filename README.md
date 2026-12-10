@@ -46,24 +46,16 @@ node --check url-cleaner.user.js
 
 No output and exit code 0 means the syntax is valid. Browser behavior needs a manual test in a userscript manager.
 
-## Landing page
+## Project page
 
-`site/` is a separate Astro site deployed to GitHub Pages by `.github/workflows/pages.yml` on pushes to `main` that touch `site/**` or `.github/workflows/pages.yml`, and on manual `workflow_dispatch`.
-
-```sh
-cd site && npm install && npm run dev    # or: npm run build, npm run preview
-```
-
-Page content comes from `site/src/data/script.json`.
+The combined userscripts site has this script's page: https://chirag127.github.io/userscripts/s/url-cleaner.html. This repository has no site of its own.
 
 ## Project layout
 
 | Path | Purpose |
 |---|---|
 | `url-cleaner.user.js` | Canonical userscript (install and update target) |
-| `web-url-cleaner-userscript.user.js` | Byte-identical copy; older installs use it, and the landing page (`site/src/data/script.json` `installUrl`/`sourceUrl`) still points new installs at it |
-| `site/` | Astro landing page |
-| `.github/workflows/pages.yml` | Pages deploy |
+| `web-url-cleaner-userscript.user.js` | Legacy copy for installs made from the old landing page. Its `@updateURL` points at `url-cleaner.user.js`, so version 0.1.1 moves those installs to the canonical file. Remove it in a later release. |
 | `okf/` | Knowledge bundle |
 
 ## License

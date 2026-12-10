@@ -4,12 +4,12 @@
 
 ## Contracts
 
-- Keep the userscript dependency-free, with no build step or network requests. The `site/` landing page is separate from the script.
+- Keep the userscript dependency-free, with no build step or network requests. This repository has no site; the project page lives on the combined userscripts site.
 - Keep the two manager-menu toggles for address-bar cleaning and copied-URL cleaning, backed by `GM_getValue` / `GM_setValue`. Do not replace working controls with an unsolicited panel.
 - Preserve URL paths, fragments and nontracking parameters. Collect removable parameter names before deleting them; mutating `URLSearchParams` during iteration can skip entries.
 - Leave non-URL selections unchanged. Address-bar cleaning uses `history.replaceState`, not a navigation.
 - Guard any new key handler against input, textarea, select and contenteditable targets.
-- Increase `@version` for behavior changes. Update `README.md` and `site/src/data/script.json` when behavior changes.
+- Increase `@version` for behavior changes. Update `README.md` when behavior changes. Keep `web-url-cleaner-userscript.user.js` byte-identical to `url-cleaner.user.js` until it is removed.
 
 ## Verification
 
