@@ -1,34 +1,20 @@
-# AGENTS.md — web-url-cleaner-userscript
+# url-cleaner
 
-Guidance for AI coding agents working in this repository.
+`url-cleaner.user.js` is the canonical install/update artifact. Preserve its filename and this repository's raw-main update/download URLs; legacy artifact names may still exist for compatibility. One product belongs in this repository; do not add an unrelated second script.
 
-## What this repository is
+## Contracts
 
-One userscript, one job: `web-url-cleaner-userscript.user.js`. It is a submodule of the collection at
-`repos/own/public/userscripts/` in `c:\ws`.
+- Keep the userscript dependency-free, with no build step or network requests. The `site/` landing page is separate from the script.
+- Keep the two manager-menu toggles for address-bar cleaning and copied-URL cleaning, backed by `GM_getValue` / `GM_setValue`. Do not replace working controls with an unsolicited panel.
+- Preserve URL paths, fragments and nontracking parameters. Collect removable parameter names before deleting them; mutating `URLSearchParams` during iteration can skip entries.
+- Leave non-URL selections unchanged. Address-bar cleaning uses `history.replaceState`, not a navigation.
+- Guard any new key handler against input, textarea, select and contenteditable targets.
+- Increase `@version` for behavior changes. Update `README.md` and `site/src/data/script.json` when behavior changes.
 
-## Rules that apply here
+## Verification
 
-1. **Do not add a second `.user.js` file.** One repository, one script. A second script is a new repository.
-2. **Keep the filename stable.** `web-url-cleaner-userscript.user.js` is the install and update URL. Renaming it breaks every installed copy.
-3. **Keep `@version` increasing.** ScriptCat compares versions; an unchanged version is never re-downloaded.
-4. **Point `@updateURL` and `@downloadURL` at this repository's raw `main` URL.** Never at the hub or another repo.
-5. **Exactly one menu entry, `Settings…`.** Actions belong on the page or inside that panel, not in the menu.
-6. **Guard against typing.** Any key handler must ignore events from `input`, `textarea`, `select`, and contenteditable elements.
-7. **No dependency, no build step, no network calls** beyond the site the script targets.
-8. **Verify on a live page** before claiming a change works. `node --check` proves syntax only.
-9. **Update this repository's page and README when behaviour changes.** The site content is `site/src/data/script.json`.
+Run `node --check url-cleaner.user.js` from this repository. With separately authorized installation, test both toggles, copied URLs, non-URL selections and preservation of paths/fragments on a live page. Syntax checks alone do not verify browser behavior. Publication requires its own authorization; verify installed source/version when installation is requested.
 
-## Layout
+## Why this file remains
 
-```
-web-url-cleaner-userscript.user.js                 the script
-README.md               install link, options, scope
-site/                   Astro landing page, deployed by GitHub Actions
-.github/workflows/      Pages deployment
-```
-
-## Definition of done
-
-Implemented, lint-clean, exercised on a real page, installed version matching the file on disk,
-committed and pushed, and the remainder stated honestly if anything was not exercised.
+Stable update paths, independent cleaning toggles and URL-preservation rules protect installed copies and avoid changing navigation or copied non-URL text.
